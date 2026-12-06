@@ -10,6 +10,7 @@
 // ============================================================================
 
 const express   = require('express');
+const helmet = require('helmet');
 const cors      = require('cors');
 const initSqlJs = require('sql.js');
 const fs        = require('fs');
@@ -17,6 +18,7 @@ const path      = require('path');
 require('dotenv').config();
 
 const app = express();
+app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false, crossOriginOpenerPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' }, xFrameOptions: false }));
 app.use(cors());
 app.use(express.json());
 
